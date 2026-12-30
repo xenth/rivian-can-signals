@@ -1,6 +1,6 @@
 # Rivian Gen 1 CAN signals
 
-A community reference for passive Rivian R1T and R1S telemetry research. The initial evidence comes from a Gen 1 R1T through an EVPlay feed. **R1S validation is still needed.** Match the vehicle generation, connection point, frame ID and payload length before applying a definition. Byte offsets start at zero.
+A community reference for passive Rivian R1T and R1S telemetry research. Both parked recordings in this dataset came from one **Gen 1 Rivian R1T Quad Motor** through an EVPlay feed. The R1S, other motor configurations and later generations still need independent validation. Match the vehicle generation, connection point, frame ID and payload length before applying a definition. Byte offsets start at zero.
 
 ## Findings
 
@@ -39,7 +39,7 @@ The first example returns Park and the second returns a candidate pack SOC of 69
 
 ## Contribute
 
-Open an issue or pull request with the model, generation, connection point, CAN ID, byte count, bit numbering, byte order, scaling, unit and evidence. Include repeated positive and negative observations and a synthetic test case. For closures, compare at least two full open and close cycles with an idle baseline and separate any automatic lighting changes. Test the R1S upper and lower tailgates independently.
+Open an issue or pull request with the model, generation, motor configuration, connection point, CAN ID, byte count, bit numbering, byte order, scaling, unit and evidence. Include repeated positive and negative observations and a synthetic test case. For closures, compare at least two full open and close cycles with an idle baseline and separate any automatic lighting changes. Test the R1S upper and lower tailgates independently.
 
 Keep raw captures, timestamps, locations, VINs, account details, device identifiers and private app files out of issues and commits. Publish only sanitized aggregate evidence and synthetic examples. Record conflicting results alongside the original finding and scope each interpretation to the feed where it was observed.
 
