@@ -40,10 +40,14 @@ One run: every door, lid and the charge port opened and closed two or three time
 | --- | --- |
 | Driver's door | Its own bit in 0x41F and 0x420, in step with all three rounds and once more before a drive |
 | Rear left, rear right, front passenger door | No bit of their own. They only switch "cabin in use" on |
-| Left and right gear tunnel, tailgate, front trunk | Nothing found, not even "cabin in use" |
+| Left and right gear tunnel, tailgate, front trunk | Nothing found, not even "cabin in use". Weaker than the rows above: nothing in the recording proves they were open at the marked moments |
 | Charge port | No open or closed. 0x300 byte 4 and 0x291 only move while its motor runs |
 
 "Cabin in use" looks like a door signal as long as you only walk around the parked truck: it comes on with the first door and goes off about 5 seconds after the last one. On a drive it stayed on throughout, with every door shut. Compare any door signal with a drive before trusting it.
+
+For the four doors the times are certain. This truck has power running boards, and their motors most likely cause the load that shows in 0x400 bytes 6 and 7 about 1.1 seconds after each movement of the driver's door. The same loads appear at the other three doors. A search of every bit, of every code of 2 to 4 bits and of every message's rate against those times finds the driver's door and nothing for the other three. One truck, one run.
+
+Not explained: byte 1 bit 10 (hex) of 0x420 follows the driver's door with a short delay and also moves at the two doors on the right, but not in step with them.
 
 False trails: 0x260, 0x219, 0x592 and 0x6DD count on by themselves and can match a door by chance. 0x705, 0x727, 0x728, 0x745 and 0x768 are diagnostic traffic between the truck's own boxes.
 
